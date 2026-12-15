@@ -3,6 +3,7 @@ import telebot
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton
 
 TOKEN = os.environ.get("TOKEN")
+ADMIN_ID = int(os.environ.get("ADMIN_ID", "0")) # ID-и ту - @wamsovv7
 bot = telebot.TeleBot(TOKEN)
 
 def menu():
@@ -40,6 +41,20 @@ def start(message):
 def narx_cmd(message):
     bot.send_message(message.chat.id, narx_text(), reply_markup=buy_menu())
 
+# ИН ҶОИ НАВ - ВАҚТЕ АКС МЕФИРИСТАНД
+@bot.message_handler(content_types=['photo'])
+def handle_photo(message):
+    # Ба одам мегӯяд ки чек расид
+    bot.send_message(message.chat.id, "✅ Чекатро гирифтем!\nАдмин @wamsovv7 зуд мебинад ва ба ту ҷавоб медиҳад! 🙏", reply_markup=menu())
+    
+    # Ба ту - ба админ равон мекунад
+    username = f"@{message.from_user.username}" if message.from_user.username else message.from_user.first_name
+    caption = f"🧾 ЧЕКИ НАВ!\n\n👤 Аз: {username}\n🆔 ID: {message.from_user.id}\n📛 Ном: {message.from_user.first_name}"
+    try:
+        bot.send_photo(ADMIN_ID, message.photo[-1].file_id, caption=caption)
+    except Exception as e:
+        print("Error sending to admin:", e)
+
 @bot.callback_query_handler(func=lambda call: True)
 def cb(call):
     cid = call.message.chat.id
@@ -55,7 +70,7 @@ def cb(call):
     elif call.data == "pardokht":
         bot.edit_message_text(pardokht_text(), cid, mid, reply_markup=back())
     elif call.data == "chek":
-        bot.edit_message_text("🧾 Чекатро ин ҷо равон кун! 📸\n\nАксро фирист, админ мебинад!", cid, mid, reply_markup=back())
+        bot.edit_message_text("🧾 Чекатро ин ҷо равон кун! 📸\n\nАксро фирист, админ @wamsovv7 мебинад!", cid, mid, reply_markup=back())
     elif call.data == "aloqa":
         bot.edit_message_text("☎️ АЛОКА\n\n👤 Username: @wamsovv7\n📱 Номер ТГ: +992 977 78 66 22", cid, mid, reply_markup=back())
     elif call.data == "back":
