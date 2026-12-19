@@ -126,6 +126,34 @@ def pardokht_text():
 
 
 # =========================
+# ADMIN BUYER NOTIFICATION
+# =========================
+
+def send_buyer_to_admin(payment):
+    user_id = payment["uid"]
+    course = payment["course"]
+    price = payment["price"]
+    username = payment.get("username", "username надорад")
+    first_name = payment.get("first_name", "Номаълум")
+
+    if course == "Курси 15-рӯза":
+        title = "📚 ХАРИДОРИ КУРСИ 15-РӮЗА"
+    else:
+        title = "🔥 ХАРИДОРИ КУРСИ 30-РӮЗА"
+
+    text = (
+        f"{title}\n\n"
+        f"👤 Ном: {first_name}\n"
+        f"🔗 Username: {username}\n"
+        f"🆔 ID: {user_id}\n"
+        f"💰 Нарх: {price}\n\n"
+        "✅ Пардохт тасдиқ шуд."
+    )
+
+    bot.send_message(ADMIN_ID, text)
+
+
+# =========================
 # START
 # =========================
 
@@ -317,6 +345,9 @@ def cb(call):
                         "ба админ навис: @wamsovv7"
                     )
 
+                # SEND BUYER DETAILS TO ADMIN
+                send_buyer_to_admin(payment)
+
                 bot.answer_callback_query(
                     call.id,
                     "Пардохт тасдиқ шуд!"
@@ -429,7 +460,9 @@ def get_chek(message):
         payments[payment_id] = {
             "uid": uid,
             "course": course_data["course"],
-            "price": course_data["price"]
+            "price": course_data["price"],
+            "username": username,
+            "first_name": user.first_name
         }
 
         waiting.pop(uid, None)
