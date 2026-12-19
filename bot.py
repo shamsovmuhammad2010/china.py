@@ -95,7 +95,7 @@ def get_chek(message):
     user = message.from_user
     username = "@" + user.username if user.username else "username надорад"
     caption = f"🧾 ЧЕКИ НАВ!\n\n👤 {user.first_name} {username}\n🆔 ID: {user.id}\n📚 {course}"
-        kb = types.InlineKeyboardMarkup()
+    kb = types.InlineKeyboardMarkup()
     kb.add(types.InlineKeyboardButton("✅ Тасдиқ",                                   callback_data=f"ok_{message.chat.id}"), types.InlineKeyboardButton("❌ Рад", callback_data=f"no_{message.chat.id}"))
     bot.send_photo(ADMIN_ID, message.photo[-1].file_id, caption=caption,reply_markup=kb)
     bot.send_message(message.chat.id, "✅ Чек қабул шуд!\nАдмин месанҷад ва ба ту менависад.", reply_markup=menu())
