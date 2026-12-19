@@ -78,6 +78,14 @@ def cb(call):
         bot.edit_message_text("🧾 Чекатро ин ҷо равон кун! 📸\n\nФақат акс фирист.", cid, mid, reply_markup=back())
     elif call.data == "aloqa":
         bot.edit_message_text("☎️ АЛОКА\n\n👤 @wamsovv7\n📱 +992 977 78 66 22", cid, mid, reply_markup=back())
+    elif call.data.startswith("ok_"):
+        uid = int(call.data.split("_")[1])
+        bot.send_message(uid, "✅ Пардохтат тасдиқ шуд! Админ ба ту менависад.")
+        bot.answer_callback_query(call.id, "Тасдиқ шуд")
+    elif call.data.startswith("no_"):
+        uid = int(call.data.split("_")[1])
+        bot.send_message(uid, "❌ Пардохтат рад шуд. Боз кӯшиш кун ё ба админ навис.")
+        bot.answer_callback_query(call.id, "Рад шуд")
     elif call.data == "back":
         bot.edit_message_text("🇨🇳 Хуш омадӣ ба Chinese Academy!\nИнтихоб кун:", cid, mid, reply_markup=menu())
 
@@ -87,7 +95,9 @@ def get_chek(message):
     user = message.from_user
     username = "@" + user.username if user.username else "username надорад"
     caption = f"🧾 ЧЕКИ НАВ!\n\n👤 {user.first_name} {username}\n🆔 ID: {user.id}\n📚 {course}"
-    bot.send_photo(ADMIN_ID, message.photo[-1].file_id, caption=caption)
+        kb = types.InlineKeyboardMarkup()
+    kb.add(types.InlineKeyboardButton("✅ Тасдиқ",                                   callback_data=f"ok_{message.chat.id}"), types.InlineKeyboardButton("❌ Рад", callback_data=f"no_{message.chat.id}"))
+    bot.send_photo(ADMIN_ID, message.photo[-1].file_id, caption=caption,reply_markup=kb)
     bot.send_message(message.chat.id, "✅ Чек қабул шуд!\nАдмин месанҷад ва ба ту менависад.", reply_markup=menu())
 
 bot.polling(none_stop=True)
