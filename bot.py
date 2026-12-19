@@ -81,7 +81,8 @@ def cb(call):
         bot.edit_message_text("☎️ АЛОКА\n\n👤 @wamsovv7\n📱 +992 977 78 66 22", cid, mid, reply_markup=back())
     elif call.data.startswith("ok_"):
         uid = int(call.data.split("_")[1])
-        bot.send_message(uid, "✅ Пардохтат тасдиқ шуд! Админ ба ту менависад.")
+        bot.send_message(uid, "✅ Пардохтат тасдиқ шуд! ")
+                bot.send_message(uid, "🔐 Канали пӯшида:\nhttps://t.me/+jxp0Rn3tC6k0ZGNi")
         bot.answer_callback_query(call.id, "Тасдиқ шуд")
     elif call.data.startswith("no_"):
         uid = int(call.data.split("_")[1])
